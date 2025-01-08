@@ -26,17 +26,17 @@ export const SKILLS = [
     name: "TypeScript",
     description:
       "With 1+ year of experience, I'm adept in TypeScript, a statically typed superset of JavaScript. Proficient in enhancing code quality and maintainability, I streamline development processes and foster scalability. Skilled in seamless integration with React and Node.js, I deliver efficient solutions prioritizing performance and productivity.",
-    knowledge: 60,
-    experience: 50,
-    creativity: 64,
+    knowledge: 85,
+    experience: 78,
+    creativity: 70,
   },
   {
     name: "Next.js",
     description:
       "With 1+ year of experience, I specialize in Next.js, a React framework known for its server-side rendering and static site generation capabilities. Proficient in dynamic routing, API integration, and optimizing user experiences, I prioritize efficiency and scalability in web development.",
-    knowledge: 70,
-    experience: 73,
-    creativity: 70,
+    knowledge: 80,
+    experience: 83,
+    creativity: 80,
   },
   {
     name: "Node",
@@ -65,9 +65,9 @@ export const SKILLS = [
   },
   {
     name: "CSS",
-    knowledge: 80,
     description:
       "With a wealth of experience, I excel in CSS, the cornerstone of web styling. I bring precision to crafting visually stunning and responsive user interfaces. Proficient in modern CSS techniques and frameworks, I prioritize elegance and consistency in design across all devices and platforms. From layout to typography, I leverage CSS to elevate user experiences and bring creative visions to life.",
+    knowledge: 80,
     experience: 84,
     creativity: 75,
   },
