@@ -5,15 +5,20 @@ import Projects from "./components/Projects";
 import ScrollDown from "./components/ScrollDown";
 import Skills from "./components/Skills";
 
+import { DndProvider } from "react-dnd";
+import { HTML5Backend } from "react-dnd-html5-backend";
+
 function App() {
   return (
     <main className="overflow-x-hidden w-full relative">
-      <Navbar />
-      <Hero />
-      <ScrollDown />
-      <Skills />
-      <Projects />
-      <Footer />
+      <DndProvider backend={HTML5Backend}>
+        <Navbar />
+        <Hero />
+        <ScrollDown />
+        <Skills />
+        <Projects />
+        <Footer />
+      </DndProvider>
     </main>
   );
 }

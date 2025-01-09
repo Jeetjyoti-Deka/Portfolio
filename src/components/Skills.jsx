@@ -3,6 +3,7 @@ import { SKILLS } from "../lib/constants";
 import { useInView, motion, AnimatePresence } from "framer-motion";
 import Skill from "./Skill";
 import Status from "./Status";
+import DragAndDropWrapper from "./DragAndDropWrapper";
 
 const container = {
   hidden: { opacity: 1, scale: 0 },
@@ -32,6 +33,8 @@ const Skills = () => {
   const [active, setActive] = useState("React");
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.5 });
+  const [skills, setSkills] = useState(SKILLS);
+
   return (
     <div
       ref={ref}
@@ -61,15 +64,22 @@ const Skills = () => {
         animate={isInView && "visible"}
         className="flex items-center justify-center flex-wrap gap-y-4 px-4"
       >
-        {SKILLS.map((skill, i) => {
+        {skills.map((skill, i) => {
           const isActive = active === skill.name;
           return (
-            <Skill
-              key={i}
+            <DragAndDropWrapper
+              setSkills={setSkills}
               skill={skill.name}
-              isActive={isActive}
-              setActive={setActive}
-            />
+              skills={skills}
+              key={i}
+            >
+              <Skill
+                key={i}
+                skill={skill.name}
+                isActive={isActive}
+                setActive={setActive}
+              />
+            </DragAndDropWrapper>
           );
         })}
       </motion.div>
