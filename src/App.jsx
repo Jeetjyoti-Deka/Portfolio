@@ -1,25 +1,33 @@
-import Footer from "./components/Footer";
+import { MotionConfig } from "framer-motion";
+import Contact from "./components/Contact";
+import Experience from "./components/Experience";
 import Hero from "./components/Hero";
 import Navbar from "./components/Navbar";
+import Practice from "./components/Practice";
 import Projects from "./components/Projects";
-import ScrollDown from "./components/ScrollDown";
-import Skills from "./components/Skills";
-
-import { DndProvider } from "react-dnd";
-import { HTML5Backend } from "react-dnd-html5-backend";
+import Stack from "./components/Stack";
+import Writing from "./components/Writing";
 
 function App() {
   return (
-    <main className="overflow-x-hidden w-full relative">
-      <DndProvider backend={HTML5Backend}>
-        <Navbar />
+    <MotionConfig reducedMotion="user">
+      <a
+        href="#work"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
+      >
+        Skip to content
+      </a>
+      <Navbar />
+      <main>
         <Hero />
-        <ScrollDown />
-        <Skills />
+        <Experience />
         <Projects />
-        <Footer />
-      </DndProvider>
-    </main>
+        <Practice />
+        <Writing />
+        <Stack />
+      </main>
+      <Contact />
+    </MotionConfig>
   );
 }
 

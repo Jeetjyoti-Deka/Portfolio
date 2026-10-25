@@ -1,97 +1,106 @@
 /* eslint-disable react/prop-types */
-import { motion, useInView, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
-import Badge from "./Badge";
+import Reveal from "./Reveal";
 
-const Project = ({ project }) => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { amount: 1 });
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["0 1", "0.9 1"],
-  });
-  const scaleProgress = useTransform(scrollYProgress, [0, 1], [0.7, 1]);
-  const opacityProgress = useTransform(scrollYProgress, [0, 1], [0.2, 1]);
-  return (
-    <motion.div
-      style={{
-        opacity: opacityProgress,
-        scale: scaleProgress,
-      }}
-      ref={ref}
-      className="flex flex-col lg:flex-row gap-x-6 items-center lg:items-start justify-center py-4 px-6 rounded-[4px] lg:my-10 relative"
-    >
-      <div className="w-[290px] sm:w-[350px] md:w-[450px] relative mb-6 lg:mb-0">
-        <motion.div
-          initial={{
-            x: 0,
-            y: 0,
-            opacity: 0,
-          }}
-          animate={
-            isInView && {
-              x: -10,
-              y: -10,
-              opacity: 1,
-            }
-          }
-          transition={{
-            delay: 0.5,
-            duration: 0.2,
-          }}
-          className="w-32 h-32 absolute top-0 left-0 rounded-[4px] bg-red-500 -z-10 shadow-md"
-        ></motion.div>
-        <img src={project?.img} alt={project.name} className="object-contain" />
-        <motion.div
-          initial={{
-            x: 0,
-            y: 0,
-            opacity: 0,
-          }}
-          animate={
-            isInView && {
-              x: 10,
-              y: 10,
-              opacity: 1,
-            }
-          }
-          transition={{
-            delay: 0.5,
-            duration: 0.2,
-          }}
-          className="w-32 h-32 absolute bottom-0 right-0 rounded-[4px] bg-blue-500 -z-10 shadow-md"
-        ></motion.div>
-      </div>
-      <div className="flex flex-col items-center lg:items-start">
-        <h2 className="poppins-semibold text-lg text-center sm:text-2xl px-2 mt-2">
-          {project?.name}
-        </h2>
-        <p className="poppins-regular md:w-[550px] mt-4 tracking-wide flex items-center justify-center lg:justify-start flex-wrap gap-y-2">
-          <p className="poppins-medium text-xl">Tech Stack</p>:
-          {project?.tech_stack?.map((item, i) => (
-            <Badge value={item} key={i} />
-          ))}
+const Stack = ({ items }) => (
+  <ul className="flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs text-muted">
+    {items.map((item, i) => (
+      <li key={item}>
+        {item}
+        {i < items.length - 1 && <span className="ml-3 text-rule">/</span>}
+      </li>
+    ))}
+  </ul>
+);
+
+const Links = ({ links }) => (
+  <div className="flex gap-5">
+    {links.map((link) => (
+      <a
+        key={link.href}
+        href={link.href}
+        target="_blank"
+        rel="noopener"
+        className="group inline-flex items-center gap-1.5 text-sm font-medium"
+      >
+        <span className="link-underline">{link.label}</span>
+        <span className="text-accent transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+          ↗
+        </span>
+      </a>
+    ))}
+  </div>
+);
+
+export const FeaturedProject = ({ project }) => (
+  <Reveal className="border border-ink">
+    <div className="flex items-center justify-between border-b border-ink px-5 sm:px-8 py-3">
+      <span className="label text-ink">Flagship</span>
+      <span className="font-mono text-xs text-muted">{project.kind}</span>
+    </div>
+    <div className="grid grid-cols-12 gap-x-6 gap-y-10 px-5 sm:px-8 py-8 sm:py-10">
+      <div className="col-span-12 lg:col-span-5 flex flex-col">
+        <h3 className="font-mono text-3xl sm:text-4xl font-medium tracking-tight">
+          {project.name}
+        </h3>
+        <p className="mt-4 text-lg leading-relaxed text-muted">
+          {project.description}
         </p>
-        <motion.a
-          whileHover={{
-            scale: 1.03,
-            y: -2,
-          }}
-          href={project?.live_link}
-          target="_blank"
-          className="bg-green-500 py-2 px-4 rounded-full mt-6 text-white flex items-center gap-x-2 w-fit text-lg poppins-light"
-        >
-          Live Website
-          <div className="w-4">
-            <img
-              src="/link_arrow.svg"
-              alt="arrow"
-              className="object-contain invert"
-            />
-          </div>
-        </motion.a>
+        <dl className="mt-8 grid grid-cols-2 border-t border-rule">
+          {project.stats.map((s, i) => (
+            <div
+              key={s.label}
+              className={`py-4 ${i % 2 === 1 ? "pl-5 border-l border-rule" : ""} ${
+                i > 1 ? "border-t border-rule" : ""
+              }`}
+            >
+              <dd className="text-3xl font-semibold tracking-tight tabular-nums">
+                {s.value}
+              </dd>
+              <dt className="label mt-1">{s.label}</dt>
+            </div>
+          ))}
+        </dl>
+        <div className="mt-auto pt-8 flex flex-wrap items-center justify-between gap-4">
+          <Stack items={project.stack} />
+          <Links links={project.links} />
+        </div>
       </div>
-    </motion.div>
-  );
-};
+      <div className="col-span-12 lg:col-span-6 lg:col-start-7">
+        <p className="label mb-3">Why it’s worth a look</p>
+        <ol className="border-t border-rule">
+          {project.highlights.map((h, i) => (
+            <li
+              key={h}
+              className="grid grid-cols-[2.5rem_1fr] border-b border-rule py-4 leading-relaxed"
+            >
+              <span className="font-mono text-xs text-accent pt-1 tabular-nums">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span>{h}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </Reveal>
+);
+
+const Project = ({ project, delay }) => (
+  <Reveal
+    delay={delay}
+    className="group flex h-full flex-col border-t border-ink pt-5 pb-8"
+  >
+    <div className="flex items-baseline justify-between gap-4">
+      <h3 className="font-mono text-xl font-medium tracking-tight">
+        {project.name}
+      </h3>
+      <span className="label text-right">{project.kind}</span>
+    </div>
+    <p className="mt-4 leading-relaxed text-muted">{project.description}</p>
+    <div className="mt-auto pt-6 space-y-4">
+      <Stack items={project.stack} />
+      <Links links={project.links} />
+    </div>
+  </Reveal>
+);
 export default Project;

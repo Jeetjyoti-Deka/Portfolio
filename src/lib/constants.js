@@ -1,154 +1,419 @@
+// Every fact on this site is sourced from ~/dev/personal-projects/career.
+// Keep it that way: update the career files first, then mirror them here.
+
+export const LAST_UPDATED = "October 2026";
+
+// Used to compute tenure live, so the number never goes stale.
+export const APPWEAVE_START = new Date(2025, 1, 1); // Feb 2025
+
+export const PROFILE = {
+  name: "Jeetjyoti Deka",
+  role: "Software Engineer — Backend",
+  title: "Software Development Intern",
+  company: "Appweave Labs",
+  location: "Guwahati, Assam, India",
+  timezone: "Asia/Kolkata",
+  email: "jeetjyoti2020@gmail.com",
+  resume: "/Jeetjyoti_Deka_Resume.pdf",
+  education: {
+    degree: "B.Tech, Computer Science",
+    school: "Assam Down Town University",
+    years: "2023 – 2027",
+    graduates: "June 2027",
+  },
+};
+
 export const NAV_LINKS = [
+  { label: "Work", route: "#work" },
+  { label: "Projects", route: "#projects" },
+  { label: "Practice", route: "#practice" },
+  { label: "Writing", route: "#writing" },
+  { label: "Stack", route: "#stack" },
+  { label: "Contact", route: "#contact" },
+];
+
+export const SOCIAL_LINKS = [
   {
-    label: "Home",
-    route: "#home",
+    label: "GitHub",
+    handle: "Jeetjyoti-Deka",
+    href: "https://github.com/Jeetjyoti-Deka",
   },
   {
-    label: "Skills",
-    route: "#skills",
+    label: "LinkedIn",
+    handle: "in/jeetjyoti-deka",
+    href: "https://www.linkedin.com/in/jeetjyoti-deka",
   },
   {
-    label: "Projects",
-    route: "#projects",
+    label: "Hashnode",
+    handle: "jeet-blogs",
+    href: "https://jeet-blogs.hashnode.dev",
   },
 ];
 
-export const SKILLS = [
-  {
-    name: "React",
-    description:
-      "With over 2 years of experience, I'm adept in React, a popular JavaScript library for building user interfaces. Proficient in component-based architecture, state management, and JSX syntax, I excel in creating responsive and interactive web applications. Skilled in React Router, Redux, and backend integration, I deliver scalable solutions that prioritize user experience.",
-    knowledge: 80,
-    experience: 84,
-    creativity: 70,
-  },
-  {
-    name: "TypeScript",
-    description:
-      "With 1+ year of experience, I'm adept in TypeScript, a statically typed superset of JavaScript. Proficient in enhancing code quality and maintainability, I streamline development processes and foster scalability. Skilled in seamless integration with React and Node.js, I deliver efficient solutions prioritizing performance and productivity.",
-    knowledge: 85,
-    experience: 78,
-    creativity: 70,
-  },
-  {
-    name: "Next.js",
-    description:
-      "With 1+ year of experience, I specialize in Next.js, a React framework known for its server-side rendering and static site generation capabilities. Proficient in dynamic routing, API integration, and optimizing user experiences, I prioritize efficiency and scalability in web development.",
-    knowledge: 80,
-    experience: 83,
-    creativity: 80,
-  },
-  {
-    name: "Node",
-    description:
-      "With over a year of dedicated focus, my expertise lies in Node.js, celebrated for its event-driven design and scalability. My proficiency extends to backend development and seamless API integration, where I emphasize efficiency and reliability as cornerstones of every web endeavor.",
+export const HERO_STATS = [
+  { value: "140+", label: "Reviewed pull requests merged" },
+  { value: "3", label: "Production SaaS products" },
+  { value: "tenure", label: "At Appweave Labs" },
+  { value: "5,277", label: "Lines of Go in the flagship rate limiter" },
+];
 
-    knowledge: 80,
-    experience: 90,
-    creativity: 74,
+export const EXPERIENCE = {
+  company: "Appweave Labs Pvt. Ltd.",
+  role: "Software Development Intern",
+  period: "Feb 2025 — Present",
+  summary:
+    "A product studio running three SaaS products in parallel, with small teams. I work end to end across Flask, Go, Next.js and PostgreSQL — usually the person who ends up owning auth, payments, background jobs, migrations, and the dashboards that tell you when they break.",
+  products: [
+    {
+      name: "Dealer marketplace",
+      detail: "Buy/offer flows, agreements, messaging, observability",
+    },
+    {
+      name: "HOA operations platform",
+      detail: "Multi-tenant — organisations, RBAC, scheduled email, CI/CD",
+    },
+    {
+      name: "3D-printing marketplace",
+      detail:
+        "In-house product — PostHog analytics, email infrastructure, Google SSO",
+    },
+  ],
+  themes: [
+    {
+      name: "Authentication & access",
+      points: [
+        "Built the complete auth surface for a multi-tenant SaaS — password reset, invitations, Google SSO linking and single-use token redemption.",
+        "Migrated login from a native implementation to SuperTokens across three login types.",
+        "Designed a platform-admin console with an RBAC model that bars the platform administrator from holding tenant membership.",
+      ],
+    },
+    {
+      name: "Multi-tenancy",
+      points: [
+        "Enforced tenant isolation across a multi-organisation schema where every query is scoped by organisation ID.",
+        "Backed it with dedicated isolation test suites, treated as a security control rather than ordinary coverage.",
+      ],
+    },
+    {
+      name: "Async processing",
+      points: [
+        "Built an asynchronous PDF agreement service in Go — job queue, worker pool, headless-Chrome rendering, S3 storage with signed URLs.",
+        "Re-architected transactional email onto a database-persisted job scheduler with a cron sweeper; migrated SendGrid → Brevo without interruption.",
+      ],
+    },
+    {
+      name: "Performance & data access",
+      points: [
+        "Made the messaging inbox load in constant time by removing an N+1 query, and fixed unread counts, search and cold-start history in the same release.",
+        "Built the messaging module end to end on a poorly documented JavaScript SDK — learned it by reading its source.",
+      ],
+    },
+    {
+      name: "Payments",
+      points: [
+        "Delivered the Stripe-backed buy/offer and checkout flow, with idempotent checkout tokens that closed a duplicate-offer hole.",
+      ],
+    },
+    {
+      name: "CI/CD & migrations",
+      points: [
+        "Owned the migrate-on-merge workflow and runbook that promotes schema changes to staging and production.",
+        "Provisioned ephemeral end-to-end environments on self-hosted AWS GitHub Actions runners — a disposable full stack for every pull request.",
+      ],
+    },
+    {
+      name: "Observability",
+      points: [
+        "Stood up Grafana, Prometheus, Loki, Tempo and the OpenTelemetry Collector / Grafana Alloy from nothing.",
+        "Instrumented web and backend services with distributed traces, metrics and structured logs.",
+      ],
+    },
+    {
+      name: "API & quality",
+      points: [
+        "Standardised the REST API response envelope across services.",
+        "Restored backend branch coverage above the enforced CI quality gate.",
+      ],
+    },
+  ],
+};
+
+// Bug-class fixes — the engineering-judgement evidence.
+export const FIXES = [
+  {
+    symptom:
+      "Email link scanners consumed single-use reset tokens before users ever clicked them.",
+    fix: "Moved token redemption to form submission; an integration test proves verification only runs on submit.",
+    area: "auth",
   },
   {
-    name: "Express",
-    description:
-      "With 2+ year of experience, I specialize in Express.js, a minimalist Node.js web framework.It is proficient in routing, middleware integration, and RESTful architecture.",
-    knowledge: 80,
-    experience: 75,
-    creativity: 64,
+    symptom:
+      "Two concurrent promotions could leave an organisation with two general managers.",
+    fix: "Serialised the single-manager floor/ceiling checks on a shared lock; reproduced with simultaneous requests, then verified.",
+    area: "rbac",
   },
   {
-    name: "HTML",
-    description:
-      "With extensive experience in HTML, I possess a strong foundation in web development. Proficient in creating semantic and accessible markup, I prioritize clean and well-structured code. Skilled in incorporating modern HTML5 features and best practices, I ensure cross-browser compatibility and optimal user experiences. From building static web pages to dynamic web applications, I leverage HTML to deliver visually appealing and responsive solutions.",
-    knowledge: 90,
-    experience: 84,
-    creativity: 80,
+    symptom: "Buyers could submit duplicate offers at checkout.",
+    fix: "Idempotent checkout tokens.",
+    area: "payments",
   },
   {
-    name: "CSS",
-    description:
-      "With a wealth of experience, I excel in CSS, the cornerstone of web styling. I bring precision to crafting visually stunning and responsive user interfaces. Proficient in modern CSS techniques and frameworks, I prioritize elegance and consistency in design across all devices and platforms. From layout to typography, I leverage CSS to elevate user experiences and bring creative visions to life.",
-    knowledge: 80,
-    experience: 84,
-    creativity: 75,
+    symptom: "Process restarts silently dropped scheduled emails.",
+    fix: "Database-persisted jobs with a cron sweeper; partial failures are now reported.",
+    area: "jobs",
   },
   {
-    name: "React Native",
-    description:
-      "With some experience in mobile app development, I've explored React Native for building apps on both iOS and Android. Skilled in using React Native's tools, I focus on creating smooth user experiences. Though I'm still learning, I prioritize performance and user-friendly design to deliver effective mobile solutions.",
-    knowledge: 50,
-    experience: 40,
-    creativity: 35,
-  },
-  {
-    name: "Golang",
-    description:
-      "I'm currently diving into Golang, a powerful programming language known for its simplicity and efficiency. As I embark on this journey, I'm eager to explore its concurrency features and robust standard library. While still in the early stages of learning, I'm excited to leverage Golang's strengths to build fast and scalable applications.",
-    knowledge: 65,
-    experience: 50,
-    creativity: 65,
+    symptom:
+      "In async-agreement mode, buyers received payment instructions twice.",
+    fix: "A skip-side-effects option on the status update, with tests for both flag states.",
+    area: "payments",
   },
 ];
 
 export const PROJECTS = [
   {
-    name: "BookCase - Book renting website.",
-    tech_stack: [
-      "TypeScript",
-      "Next.js",
-      "Tailwind",
-      "Kinde(Auth)",
-      "Stripe(Payment)",
-      "Redux Toolkit(State Management)",
-      "ShadcnUI",
-      "Framer Motion",
+    name: "go-rate-limiter",
+    kind: "Distributed rate limiter",
+    featured: true,
+    description:
+      "A distributed rate limiter in Go, built in eight phases with nine design documents written along the way.",
+    stats: [
+      { value: "5", label: "Algorithms" },
+      { value: "5,277", label: "Lines of Go" },
+      { value: "48", label: "Go files" },
+      { value: "25", label: "Test files" },
     ],
-    live_link: "https://bookcase-olive.vercel.app",
-    img: "/project05.png",
-  },
-  {
-    name: "SwiftCart - Ecommerce Website",
-    tech_stack: [
-      "TypeScript",
-      "Next.js",
-      "Tailwind",
-      "Clerk(Auth)",
-      "Stripe(Payment)",
-      "Zustand(State Management)",
+    highlights: [
+      "One conformance suite across five interchangeable algorithms.",
+      "Deterministic Clock abstraction — zero time.Sleep in tests.",
+      "Redis + Lua for atomicity, quota leasing, fail-open / fail-closed policy.",
+      "Checked-in benchmarks, with the machine specs recorded beside the numbers.",
+      "The multi-instance over-admission bug lives in the repo as a deliberately failing test.",
     ],
-    live_link: "https://swift-cart-mu.vercel.app",
-    img: "/project01.png",
+    stack: ["Go", "Redis", "Lua"],
+    links: [
+      {
+        label: "GitHub",
+        href: "https://github.com/Jeetjyoti-Deka/go-rate-limiter",
+      },
+    ],
   },
   {
-    name: "TaskFlow - Task Management App",
-    tech_stack: ["TypeScript", "Next.js", "IndexDB", "Tailwind"],
-    live_link: "https://todo-app-jeetjyoti-deka.vercel.app/",
-    img: "/project02.png",
+    name: "chatgpt-vault",
+    kind: "Browser extension + Go API",
+    description:
+      "The extension captures ChatGPT conversations; the Go service stores them and renders Markdown to PDF on demand. Built to stop losing useful threads.",
+    stack: ["Go", "Gin", "PostgreSQL", "sqlc", "pgx", "goldmark", "TypeScript"],
+    links: [
+      {
+        label: "GitHub",
+        href: "https://github.com/Jeetjyoti-Deka/chatgpt-vault",
+      },
+    ],
   },
   {
-    name: "Payouts - Frontend Screen",
-    tech_stack: ["TypeScript", "Next.js", "Tailwind"],
-    live_link: "https://payouts-submission.vercel.app/",
-    img: "/project03.png",
+    name: "jobs-cli",
+    kind: "Go command-line tool",
+    description:
+      "Pulls openings from Greenhouse, Lever and Ashby behind one provider interface — add a company to a YAML file and it gets scraped concurrently, with a --concurrency limit. Written because job boards are worse than the ATS APIs underneath them.",
+    stack: ["Go", "Cobra", "goquery", "YAML"],
+    links: [
+      { label: "GitHub", href: "https://github.com/Jeetjyoti-Deka/jobs-cli" },
+    ],
   },
   {
-    name: "Expense Tracker - Frontend Screen",
-    tech_stack: ["TypeScript", "React", "Tailwind"],
-    live_link: "https://expense-tracker-ashy-six.vercel.app/",
-    img: "/project04.png",
+    name: "BookCase",
+    kind: "Full-stack rental marketplace",
+    description:
+      "Book rental platform with authentication, Stripe checkout and schema-validated, type-safe API boundaries.",
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Prisma",
+      "PostgreSQL",
+      "Stripe",
+      "Kinde Auth",
+      "Zod",
+    ],
+    links: [{ label: "Live site", href: "https://bookcase-olive.vercel.app" }],
   },
 ];
-export const FOOTER_LINKS = [
-  {
-    img: "/linkedin.svg",
-    href: "https://www.linkedin.com/in/jeetjyoti-deka-7848b2247/",
-  },
-  {
-    img: "/twitter.svg",
-    href: "https://twitter.com/deka_jeetjyoti",
-  },
 
+export const PRACTICES = [
   {
-    img: "/gmail.svg",
-    href: "mailto:jeetjyotiwork@gmail.com",
+    title: "State limitations precisely.",
+    body: "The rate limiter's known multi-instance over-admission bug isn't hidden or hand-waved — it's in the repo as a deliberately failing test.",
+  },
+  {
+    title: "Deterministic by default.",
+    body: "An injected clock abstraction shows up in three separate projects, so time-dependent logic is tested without sleeping — the rate limiter's suite has zero time.Sleep calls.",
+  },
+  {
+    title: "Fix the class, not the ticket.",
+    body: "Link scanners, concurrent promotions, duplicate offers, dropped sends — each fix closes a whole category of failure, not one report.",
+  },
+  {
+    title: "Raise the edge case before building.",
+    body: "During a SuperTokens migration I spotted that account linking was a paid add-on, and took a free workaround to the engineering head for approval before writing code.",
+  },
+  {
+    title: "Review AI output like a colleague's.",
+    body: "I use Claude Code day to day. Every AI change gets traced to every other caller of the behaviour it touches, plus a manual end-to-end run for each flag value.",
+  },
+];
+
+export const WRITING = {
+  intro:
+    "Writing since May 2024 — from JavaScript tutorials, through data structures and Go design patterns, to original systems work with benchmarks.",
+  publications: [
+    {
+      name: "Hashnode",
+      detail: "15+ posts since May 2024",
+      href: "https://jeet-blogs.hashnode.dev",
+    },
+    {
+      name: "Substack",
+      detail: "“How to X in Go” series, since Sep 2026",
+      href: "https://jeetjyotideka.substack.com",
+    },
+  ],
+  posts: [
+    {
+      title:
+        "My Rate Limiter Passed Every Test. It Still Let Through 199 Requests.",
+      date: "Sep 2026",
+      venue: "Hashnode",
+      url: "https://jeet-blogs.hashnode.dev/rate-limiter-part-1",
+    },
+    {
+      title: "How to Add Context to Errors in Go",
+      date: "Sep 2026",
+      venue: "Substack",
+      url: "https://jeetjyotideka.substack.com/p/how-to-add-context-to-errors-in-go",
+    },
+    {
+      title:
+        "I built an email service that reads zero config and can’t send a single email",
+      date: "Jul 2026",
+      venue: "Hashnode",
+      url: "https://jeet-blogs.hashnode.dev/dumb-email-service",
+    },
+    {
+      title: "Building a Queue-Based Async Processing System in Go",
+      date: "Apr 2026",
+      venue: "Hashnode",
+      url: "https://jeet-blogs.hashnode.dev/building-a-queue-based-async-processing-system-in-go",
+    },
+    {
+      title: "The Factory Method Pattern in Go",
+      date: "Jan 2026",
+      venue: "Hashnode",
+      url: "https://jeet-blogs.hashnode.dev/the-factory-method-pattern-in-go",
+    },
+    {
+      title: "Observer Pattern in Go",
+      date: "Dec 2025",
+      venue: "Hashnode",
+      url: "https://jeet-blogs.hashnode.dev/observer-pattern-in-go",
+    },
+    {
+      title: "Bloom Filter",
+      date: "Oct 2025",
+      venue: "Hashnode",
+      url: "https://jeet-blogs.hashnode.dev/bloom-filter",
+    },
+  ],
+};
+
+// depth: "core" = production-proven, "used" = used, shallower
+export const STACK = [
+  {
+    group: "Languages",
+    items: [
+      { name: "Go", depth: "core" },
+      { name: "Python", depth: "core" },
+      { name: "TypeScript", depth: "core" },
+      { name: "SQL", depth: "core" },
+    ],
+  },
+  {
+    group: "Backend",
+    items: [
+      { name: "Flask", depth: "core" },
+      { name: "Gin", depth: "core" },
+      { name: "REST API design", depth: "core" },
+      { name: "Job schedulers & worker pools", depth: "core" },
+      { name: "Auth — SuperTokens, RBAC", depth: "core" },
+      { name: "Multi-tenancy", depth: "core" },
+      { name: "Idempotency", depth: "core" },
+      { name: "Node.js", depth: "used" },
+    ],
+  },
+  {
+    group: "Data",
+    items: [
+      { name: "PostgreSQL", depth: "core" },
+      { name: "Schema migrations", depth: "core" },
+      { name: "Query optimisation", depth: "core" },
+      { name: "sqlc", depth: "core" },
+      { name: "SQLAlchemy", depth: "core" },
+      { name: "Drizzle ORM", depth: "core" },
+      { name: "Redis + Lua", depth: "core" },
+      { name: "MongoDB", depth: "used" },
+    ],
+  },
+  {
+    group: "Infrastructure",
+    items: [
+      { name: "Docker", depth: "core" },
+      { name: "GitHub Actions", depth: "core" },
+      { name: "Self-hosted runners", depth: "core" },
+      { name: "AWS — EC2, RDS, S3", depth: "used" },
+      { name: "Nginx", depth: "used" },
+      { name: "Vercel", depth: "used" },
+      { name: "Supabase", depth: "used" },
+    ],
+  },
+  {
+    group: "Observability",
+    items: [
+      { name: "Grafana", depth: "core" },
+      { name: "Prometheus", depth: "core" },
+      { name: "Loki", depth: "core" },
+      { name: "Tempo", depth: "core" },
+      { name: "OpenTelemetry", depth: "core" },
+      { name: "Sentry", depth: "used" },
+      { name: "PostHog", depth: "used" },
+    ],
+  },
+  {
+    group: "Testing",
+    items: [
+      { name: "pytest", depth: "core" },
+      { name: "Integration & E2E suites", depth: "core" },
+      { name: "Coverage gates", depth: "core" },
+      { name: "Injected clocks", depth: "core" },
+      { name: "Vitest", depth: "used" },
+    ],
+  },
+  {
+    group: "Frontend",
+    items: [
+      { name: "React", depth: "core" },
+      { name: "Next.js App Router", depth: "core" },
+      { name: "Redux Toolkit", depth: "core" },
+      { name: "Tailwind CSS", depth: "core" },
+      { name: "React Query", depth: "used" },
+    ],
+  },
+  {
+    group: "Integrations",
+    items: [
+      { name: "Stripe", depth: "core" },
+      { name: "Brevo", depth: "core" },
+      { name: "SendGrid", depth: "core" },
+      { name: "Plaid", depth: "used" },
+      { name: "Tinode", depth: "used" },
+    ],
   },
 ];
