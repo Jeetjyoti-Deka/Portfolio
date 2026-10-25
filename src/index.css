@@ -1,32 +1,69 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+/* Runtime palette — swapped by [data-theme] on <html>. */
+:root {
+  --paper: rgb(244 243 239);
+  --paper-2: rgb(236 234 228);
+  --ink: rgb(17 17 16);
+  --muted: rgb(104 103 98);
+  --rule: rgb(214 211 203);
+  --accent: rgb(255 79 0);
+  --slab: rgb(17 17 16);
+  --on-slab: rgb(244 243 239);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --paper: rgb(14 14 13);
+  --paper-2: rgb(22 22 20);
+  --ink: rgb(236 234 229);
+  --muted: rgb(150 148 141);
+  --rule: rgb(46 45 42);
+  --accent: rgb(255 99 31);
+  --slab: rgb(24 24 22);
+  --on-slab: rgb(236 234 229);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  --color-slab: var(--slab);
+  --color-on-slab: var(--on-slab);
+}
+
+@theme {
+  --font-sans: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+
+  --text-display: clamp(2.75rem, 7.2vw, 6.5rem);
+  --text-display--line-height: 0.95;
+  --text-display--letter-spacing: -0.035em;
+  --text-headline: clamp(1.875rem, 4vw, 3.25rem);
+  --text-headline--line-height: 1.02;
+  --text-headline--letter-spacing: -0.03em;
+
+  --container-page: 1320px;
+
+  --animate-blink: blink 1.1s steps(1) infinite;
+
+  @keyframes blink {
+    0%,
+    49% {
+      opacity: 1;
+    }
+    50%,
+    100% {
+      opacity: 0;
+    }
+  }
+}
 
 @layer base {
-  :root {
-    --paper: 244 243 239;
-    --paper-2: 236 234 228;
-    --ink: 17 17 16;
-    --muted: 104 103 98;
-    --rule: 214 211 203;
-    --accent: 255 79 0;
-    --slab: 17 17 16;
-    --on-slab: 244 243 239;
-    color-scheme: light;
-  }
-
-  :root[data-theme="dark"] {
-    --paper: 14 14 13;
-    --paper-2: 22 22 20;
-    --ink: 236 234 229;
-    --muted: 150 148 141;
-    --rule: 46 45 42;
-    --accent: 255 99 31;
-    --slab: 24 24 22;
-    --on-slab: 236 234 229;
-    color-scheme: dark;
-  }
-
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
@@ -36,7 +73,14 @@
   body {
     @apply bg-paper text-ink font-sans antialiased;
     text-rendering: optimizeLegibility;
-    transition: background-color 0.25s ease, color 0.25s ease;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease;
+  }
+
+  /* Tailwind v4 resets buttons to the default cursor. */
+  button:not(:disabled) {
+    cursor: pointer;
   }
 
   ::selection {
@@ -44,7 +88,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid rgb(var(--accent));
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
   }
 

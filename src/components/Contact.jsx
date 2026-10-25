@@ -28,7 +28,7 @@ const Contact = () => {
   return (
     <footer id="contact" className="bg-slab text-on-slab">
       <div className="page pt-6 pb-10">
-        <p className="label !text-on-slab/60">
+        <p className="label text-on-slab/60!">
           <span className="text-accent">06</span>
           <span className="mx-2 text-on-slab/30">/</span>Contact
         </p>
