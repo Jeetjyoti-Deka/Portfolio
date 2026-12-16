@@ -82,7 +82,7 @@ export const EXPERIENCE = {
     {
       name: "Authentication & access",
       points: [
-        "Built the complete auth surface for a multi-tenant SaaS — password reset, invitations, Google SSO linking and single-use token redemption.",
+        "Built the complete auth surface for a multi-tenant SaaS — 5 flows: password reset, emailed reset link, invitations, Google SSO linking and single-use token redemption.",
         "Migrated login from a native implementation to SuperTokens across three login types.",
         "Designed a platform-admin console with an RBAC model that bars the platform administrator from holding tenant membership.",
       ],
@@ -104,7 +104,8 @@ export const EXPERIENCE = {
     {
       name: "Performance & data access",
       points: [
-        "Made the messaging inbox load in constant time by removing an N+1 query, and fixed unread counts, search and cold-start history in the same release.",
+        "Made the messaging inbox load in constant time: a fixed 2 requests instead of 100+ for a 50-chat inbox. Fixed unread counts, search and cold-start history in the same release.",
+        "Found a ~10s listings endpoint in Grafana and fixed its N+1 with eager loading: SQL queries 3,208 → 19, wall time 3.7s → 1.6s on 1,600 listings (local benchmark).",
         "Built the messaging module end to end on a poorly documented JavaScript SDK — learned it by reading its source.",
       ],
     },
@@ -150,7 +151,22 @@ export const FIXES = [
     symptom:
       "Two concurrent promotions could leave an organisation with two general managers.",
     fix: "Serialised the single-manager floor/ceiling checks on a shared lock; reproduced with simultaneous requests, then verified.",
+    result: "Exactly 1 manager per org under concurrency",
     area: "rbac",
+  },
+  {
+    symptom:
+      "The listings endpoint took ~10s in production: about 2 lazy-loaded queries per listing during serialisation.",
+    fix: "Eager loading in the repository layer, found from Grafana / Prometheus.",
+    result: "3,208 → 19 queries · 3.7s → 1.6s",
+    area: "perf",
+  },
+  {
+    symptom:
+      "The inbox cost 2 requests per chat, and every new row re-triggered the fan-out, so load grew quadratically.",
+    fix: "Ordering from subscription data, one batched participant lookup, history loaded on open.",
+    result: "100+ → 2 requests for 50 chats",
+    area: "perf",
   },
   {
     symptom: "Buyers could submit duplicate offers at checkout.",
@@ -196,6 +212,17 @@ export const PROJECTS = [
         label: "GitHub",
         href: "https://github.com/Jeetjyoti-Deka/go-rate-limiter",
       },
+    ],
+  },
+  {
+    name: "chat-app",
+    kind: "Real-time chat in Go",
+    status: "In progress",
+    description:
+      "Real-time chat backend in Go with a Next.js front end. Gap-free per-room sequence numbers drive ordering, reconnect catch-up and history; sends are idempotent; slow clients are disconnected rather than waited on. Integration tests run against real Postgres with -race. Next: delivery guarantees, multi-server fan-out via Redis, and an AWS deployment.",
+    stack: ["Go", "WebSockets", "PostgreSQL", "Next.js", "TypeScript"],
+    links: [
+      { label: "GitHub", href: "https://github.com/Jeetjyoti-Deka/chat-app" },
     ],
   },
   {

@@ -96,6 +96,14 @@ const Project = ({ project, delay }) => (
       </h3>
       <span className="label text-right">{project.kind}</span>
     </div>
+    {project.status && (
+      <p className="mt-2">
+        <span className="inline-flex items-center gap-1.5 border border-accent px-2 py-0.5 font-mono text-[11px] uppercase tracking-wider text-accent">
+          <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
+          {project.status}
+        </span>
+      </p>
+    )}
     <p className="mt-4 leading-relaxed text-muted">{project.description}</p>
     <div className="mt-auto pt-6 space-y-4">
       <Stack items={project.stack} />

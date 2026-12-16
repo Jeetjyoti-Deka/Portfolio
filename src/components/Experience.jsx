@@ -111,6 +111,11 @@ const Experience = () => {
                     →{" "}
                   </span>
                   {f.fix}
+                  {f.result && (
+                    <span className="mt-2 block font-mono text-xs text-accent tabular-nums">
+                      {f.result}
+                    </span>
+                  )}
                 </p>
               </Reveal>
             ))}
