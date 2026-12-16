@@ -51,7 +51,7 @@ export const SOCIAL_LINKS = [
 ];
 
 export const HERO_STATS = [
-  { value: "140+", label: "Reviewed pull requests merged" },
+  { value: "150+", label: "Reviewed pull requests merged" },
   { value: "3", label: "Production SaaS products" },
   { value: "tenure", label: "At Appweave Labs" },
   { value: "5,277", label: "Lines of Go in the flagship rate limiter" },
