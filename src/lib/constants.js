@@ -97,7 +97,7 @@ export const EXPERIENCE = {
     {
       name: "Async processing",
       points: [
-        "Built an asynchronous PDF agreement service in Go — job queue, worker pool, headless-Chrome rendering, S3 storage with signed URLs.",
+        "Moved sales-agreement PDF generation off the request path: the endpoint returns 202 and a background job renders, signs and uploads the PDF, so a PDF failure no longer fails the offer. Includes idempotent retries, a Slack alert when retries run out, and a polling Pending → link state on the frontend.",
         "Re-architected transactional email onto a database-persisted job scheduler with a cron sweeper; migrated SendGrid → Brevo without interruption.",
       ],
     },
